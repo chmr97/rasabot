@@ -5,61 +5,89 @@ intents:
   - goodbye
   - affirm
   - deny
-  - mood_user
-  - bot_challenge
   - feedback
+  - bot_challenge
 
 entities:
-- sentiment
+  - sentiment        # filled by the sentiment analyzer in the pipeline (pos / neg / neu)
+  - service          # e.g. parking, food, room, staff, cleanliness
+  # later: rating, date, ...
+
 slots:
   sentiment_type:
     type: text
+    influence_conversation: true
     mappings:
-    - type: from_entity
-      entity: sentiment
+      - type: from_entity
+        entity: sentiment
   service:
     type: text
+    influence_conversation: false
     mappings:
-    - type: from_entity
-      entity: service
+      - type: from_entity
+        entity: service
 
 responses:
   utter_greet:
-  - text: "Hey! How are you?"
+    - text: "Hello and welcome! Thank you for visiting us. We'd love to hear about your experience. How was our service today (e.g. parking, food)?"
 
-  utter_response_sentiment:
-  - condition:
-    - type: slot
-      name: sentiment_type
-      value: neg
-    text: "Here is something to cheer you up:"
-    image: "https://free-images.com/lg/62d1/dog_puppy_cute_adorable_0.jpg"
-  - condition:
-    - type: slot
-      name: sentiment_type
-      value: pos
-    text: "Great, carry on!"
-  - condition:
-    - type: slot
-      name: sentiment_type
-      value: neu
-    text: "Well, it's nice to meet you!"
+  utter_thank_you_feedback:
+    # negative feedback, service known
+    - condition:
+        - type: slot
+          name: sentiment_type
+          value: neg
+      text: "We're sorry to hear that your experience with our {service} was not satisfying. Thank you for letting us know, we will forward your feedback to the responsible team."
+    # positive feedback
+    - condition:
+        - type: slot
+          name: sentiment_type
+          value: pos
+      text: "Thank you, we're glad you enjoyed our {service}! We'll pass your compliments on to the team."
+    # neutral feedback
+    - condition:
+        - type: slot
+          name: sentiment_type
+          value: neu
+      text: "Thank you for your feedback on our {service}. We're always working to improve."
+    # fallback if no sentiment was detected
+    - text: "Thank you for your feedback! It helps us improve our service."
 
-  utter_did_that_help:
-  - text: "Did that help you?"
+  utter_anything_else:
+    - text: "Is there anything else you would like to tell us?"
 
-  utter_bot_happy:
-  - text: "Great, happy I could help!"
-
-  utter_bot_sorry:
-  - text: "Sorry! Hope you feel better soon!"
+  utter_ask_feedback:
+    - text: "Sure, please tell us what you'd like to share."
 
   utter_goodbye:
-  - text: "Bye"
+    - text: "Thank you for your time. Have a great day and we hope to see you again soon!"
 
   utter_iamabot:
-  - text: "I am a bot, powered by Rasa."
+    - text: "I am a customer service bot, powered by Rasa."
+
+    rules:
+- rule: Greet and ask for feedback
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - action: utter_ask_feedback
+
+- rule: Respond to feedback and say goodbye
+  steps:
+  - intent: feedback
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
+
+- rule: Say goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Bot challenge
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
 
 session_config:
   session_expiration_time: 60
-  carry_over_slots_to_new_session: true
+  carry_over_slots_to_new_session: false
