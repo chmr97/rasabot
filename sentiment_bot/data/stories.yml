@@ -1,4 +1,4 @@
-version: "3.1"
+version: "3.2"
 
 stories:
 
@@ -6,24 +6,40 @@ stories:
   steps:
   - intent: greet
   - action: utter_greet
-  - intent: mood_user
+  - action: utter_ask_feedback
+  - intent: feedback
     entities:
     - sentiment: pos 
-  - action: utter_response_sentiment
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
+
+  - story: happy path with service #added
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - action: utter_ask_feedback
+  - intent: feedback
+    entities:
+    - sentiment: pos
+    - service: breakfast
+  - slot_was_set:
+    - sentiment_type: pos
+  - slot_was_set:
+    - service: breakfast
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
 
 - story: sad path 1
   steps:
   - intent: greet
   - action: utter_greet
-  - intent: mood_user
+  - action: utter_ask_feedback
+  - intent: feedback
     entities:
     - sentiment: neg
   - slot_was_set:
     - sentiment_type: neg
-  - action: utter_response_sentiment
-  - action: utter_did_that_help
-  - intent: affirm
-  - action: utter_bot_happy
+   - action: utter_thank_you_feedback
   - action: utter_goodbye
 
 - story: sad path 2
@@ -41,23 +57,61 @@ stories:
   - action: utter_bot_sorry
   - action: utter_goodbye
 
+  - story: sad path 2 with service #added
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - action: utter_ask_feedback
+  - intent: feedback
+    entities:
+    - sentiment: neg
+    - service: WiFi
+  - slot_was_set:
+    - sentiment_type: neg
+  - slot_was_set:
+    - service: WiFi
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
+
 - story: neutral path 1
   steps:
   - intent: greet
   - action: utter_greet
-  - intent: mood_user
+  - action: utter_ask_feedback
+  - intent: feedback
     entities:
     - sentiment: neu 
-  - action: utter_response_sentiment
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
 
-- story: neutral path 2
+- story: neutral path 2 with service
   steps:
   - intent: greet
   - action: utter_greet
-  - intent: mood_user
+  - action: utter_ask_feedback
+  - intent: feedback
     entities:
-    - sentiment: neu 
-  - action: utter_response_sentiment
+    - sentiment: neu
+    - service: parking
+  - slot_was_set:
+    - sentiment_type: neu
+  - slot_was_set:
+    - service: parking
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
+
+  - story: user says goodbye after feedback
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - action: utter_ask_feedback
+  - intent: feedback
+    entities:
+    - sentiment: pos
+  - slot_was_set:
+    - sentiment_type: pos
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
   - intent: goodbye
   - action: utter_goodbye
 
@@ -69,18 +123,16 @@ stories:
   - slot_was_set:
     - sentiment_type: neu
   - action: utter_greet
-  - intent: mood_user
+  - action: utter_ask_feedback
+  - intent: feedback
     entities:
     - sentiment: neg
+    - service: parking
   - slot_was_set:
     - sentiment_type: neg
-  - action: utter_response_sentiment
-  - action: utter_did_that_help
-  - intent: goodbye
-    entities:
-    - sentiment: neu
   - slot_was_set:
-    - sentiment_type: neu
+    - service: parking
+  - action: utter_thank_you_feedback
   - action: utter_goodbye
   - intent: greet
     entities:
@@ -88,12 +140,34 @@ stories:
   - slot_was_set:
     - sentiment_type: neu
   - action: utter_greet
-  - intent: mood_user
+  - action: utter_ask_feedback
+  - intent: feedback
     entities:
     - sentiment: pos
   - slot_was_set:
     - sentiment_type: pos
-  - action: utter_response_sentiment
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
+
+  - story: interactive_story_2 #added
+  steps:
+  - intent: greet
+    entities:
+    - sentiment: pos
+  - slot_was_set:
+    - sentiment_type: pos
+  - action: utter_greet
+  - action: utter_ask_feedback
+  - intent: feedback
+    entities:
+    - sentiment: neu
+    - service: room
+  - slot_was_set:
+    - sentiment_type: neu
+  - slot_was_set:
+    - service: room
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
   - intent: goodbye
     entities:
     - sentiment: neu
