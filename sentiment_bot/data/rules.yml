@@ -11,16 +11,3 @@ rules:
   steps:
   - intent: bot_challenge
   - action: utter_iamabot
-
-    rules:
-- rule: Greet and ask for feedback
-  steps:
-  - intent: greet
-  - action: utter_greet
-  - action: utter_ask_feedback
-
-- rule: Respond to feedback and say goodbye
-  steps:
-  - intent: feedback
-  - action: utter_thank_you_feedback
-  - action: utter_goodbye
