@@ -19,6 +19,10 @@ from nltk.sentiment.vader import SentimentIntensityAnalyzer
 
 import logging
 
+# True  = bot uses the NEW method (compound score)
+# False = bot uses the OLD method (largest of pos/neu/neg)
+USE_COMPOUND = True
+
 # TODO: Correctly register your component with its type
 @DefaultV1Recipe.register(
     [DefaultV1Recipe.ComponentType.ENTITY_EXTRACTOR], is_trainable=False, #model_from = "SpacyNLP",
@@ -102,23 +106,51 @@ class SentimentAnalyzer(GraphComponent, EntityExtractorMixin):
                 res = sid.polarity_scores(txt)
 
                 # vader returns four polarity scores: positive, negative, neutral and compound
-                # we will remove compound polarity for the sake of simplicity
-                res.pop("compound")
+                logger.info(f"VADER scores: {res}")
 
-                key, value = max(res.items(), key=lambda x: x[1])
+                # OLD method: largest of pos / neu / neg (compound ignored)
+                scores = {k: v for k, v in res.items() if k != "compound"}
+                key_old, value_old = max(scores.items(), key=lambda x: x[1])
+
+                # NEW method: compound score (summary of the whole sentence)
+                compound = res["compound"]
+                if compound >= 0.05:
+                    key_new = "pos"
+                elif compound <= -0.05:
+                    key_new = "neg"
+                else:
+                    key_new = "neu"
+                value_new = abs(compound) if key_new != "neu" else res["neu"]
+
+                logger.info(
+                    f"Sentiment OLD (max): {key_old} ({value_old:.3f}) | "
+                    f"NEW (compound): {key_new} ({compound:.3f})"
+                )
+
+                # the value that fills the slot and drives the bot's response
+                if USE_COMPOUND:
+                    key, value = key_new, value_new
+                else:
+                    key, value = key_old, value_old
 
                 entities = [
                 {
                     "entity": "sentiment",
                     "extractor": "sentiment_extractor",
                     "value": key,
-                    "confidence": value
+                    "confidence": value,
+                    # both results, for comparison only
+                    "sentiment_old": key_old,
+                    "confidence_old": value_old,
+                    "sentiment_new": key_new,
+                    "compound": compound
                 }
 
                 ]
+                # keep entities found by earlier components instead of overwriting them
                 message.set(
-                    "entities", entities, add_to_output=True)
-                
+                    "entities", message.get("entities", []) + entities, add_to_output=True)
+
                 logger.info(message.data)
             except:
                 logger.info(message.data)

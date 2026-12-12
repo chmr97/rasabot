@@ -1,4 +1,4 @@
-version: "3.2"
+version: "3.1"
 
 stories:
 
@@ -9,11 +9,13 @@ stories:
   - action: utter_ask_feedback
   - intent: feedback
     entities:
-    - sentiment: pos 
+    - sentiment: pos
+  - slot_was_set:
+    - sentiment_type: pos
   - action: utter_thank_you_feedback
   - action: utter_goodbye
 
-  - story: happy path with service #added
+- story: happy path with service
   steps:
   - intent: greet
   - action: utter_greet
@@ -39,25 +41,10 @@ stories:
     - sentiment: neg
   - slot_was_set:
     - sentiment_type: neg
-   - action: utter_thank_you_feedback
+  - action: utter_thank_you_feedback
   - action: utter_goodbye
 
-- story: sad path 2
-  steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_user
-    entities:
-    - sentiment: neg
-  - slot_was_set:
-    - sentiment_type: neg
-  - action: utter_response_sentiment
-  - action: utter_did_that_help
-  - intent: deny
-  - action: utter_bot_sorry
-  - action: utter_goodbye
-
-  - story: sad path 2 with service #added
+- story: sad path 2 with service
   steps:
   - intent: greet
   - action: utter_greet
@@ -80,7 +67,9 @@ stories:
   - action: utter_ask_feedback
   - intent: feedback
     entities:
-    - sentiment: neu 
+    - sentiment: neu
+  - slot_was_set:
+    - sentiment_type: neu
   - action: utter_thank_you_feedback
   - action: utter_goodbye
 
@@ -100,7 +89,7 @@ stories:
   - action: utter_thank_you_feedback
   - action: utter_goodbye
 
-  - story: user says goodbye after feedback
+- story: user says goodbye after feedback
   steps:
   - intent: greet
   - action: utter_greet
@@ -149,7 +138,7 @@ stories:
   - action: utter_thank_you_feedback
   - action: utter_goodbye
 
-  - story: interactive_story_2 #added
+- story: interactive_story_2
   steps:
   - intent: greet
     entities:
