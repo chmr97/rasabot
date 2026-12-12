@@ -16,13 +16,12 @@ nlu:
     - goodmorning
     - goodevening
     - good afternoon
-    - goodafternoon #added
+    - goodafternoon
     - hi, I just checked out
     - hello, I stayed at your hotel
     - hi, I'd like to give some feedback
     - hey there, I was a guest last week
     - yo
-    
 
 - intent: goodbye
   examples: |
@@ -36,79 +35,10 @@ nlu:
     - see you around
     - bye bye
     - see you later
-    - see you #added
+    - see you
     - goodnight
     - nothing else, thank you
     - thanks bye
-
-- intent: affirm
-  examples: |
-    - yes
-    - y
-    - indeed
-    - of course
-    - that sounds good
-    - correct
-    - true
-    - absolutely #added
-    - yep
-    - right
-    - definitely
-    - spot-on
-    - exactly
-
-- intent: deny
-  examples: |
-    - no
-    - n
-    - never
-    - I don't think so
-    - don't like that
-    - no way
-    - not really
-    - I can't #added
-    - that is not accurate
-    
-
-- intent: mood_user
-  examples: |
-    - perfect
-    - great
-    - amazing
-    - feeling like a king
-    - wonderful
-    - I am feeling very good
-    - I am great
-    - I am amazing
-    - I am going to save the world
-    - super stoked
-    - extremely good
-    - so so perfect
-    - so good
-    - so perfect
-    - my day was horrible
-    - I am sad
-    - I don't feel very well
-    - I am disappointed
-    - super sad
-    - I'm so sad
-    - sad
-    - very sad
-    - unhappy
-    - not good
-    - not very good
-    - extremly sad
-    - so saad
-    - so sad
-    - i am not sure
-    - so far so good
-    - could have been better
-    - I am excited #added
-    - I am hyped
-    - I am annoyed
-    - I am angry
-    - annoyed
-    - frustrated
 
 - intent: bot_challenge
   examples: |
@@ -116,13 +46,12 @@ nlu:
     - are you a human?
     - am I talking to a bot?
     - am I talking to a human?
-    - is this a real person? #added
+    - is this a real person?
     - are you real?
     - you fake?
 
 - intent: feedback
   examples: |
-  #positive added
     - The location is great, very close to the city center.
     - The [room](service) was very clean and comfortable.
     - The [staff](service) was extremely friendly and helpful.
@@ -136,11 +65,9 @@ nlu:
     - Great [service](service) at the [restaurant](service)!
     - The [view](service) from my [room](service) was beautiful.
     - Everything was perfect, thank you!
-    - The [cocktails](service) at the [bar](service) were excellent. 
-    - [Breakfast](service) was delicious.
-    - The food was great
+    - The [cocktails](service) at the [bar](service) were excellent.
+    - The [food](service) was great
     - [staff](service) was lovely
-   # neutral added
     - The [room](service) was okay.
     - [Breakfast](service) was average.
     - The [parking](service) was fine.
@@ -151,10 +78,9 @@ nlu:
     - The [room](service) had a desk and a TV.
     - The [pool](service) is on the top floor.
     - It was an ordinary hotel stay.
-    #negative
     - [WiFi](service) was very slow.
     - Vegetarian [breakfast](service) was very limited.
-     - It was a horrible experience for me. I will never recommend this hotel!
+    - It was a horrible experience for me. I will never recommend this hotel!
     - It took very long to [park](service) my car.
     - The valet [parking](service) was very slow.
     - The [room](service) was dirty and smelled bad.
@@ -168,10 +94,8 @@ nlu:
     - The [gym](service) was closed the whole time.
     - Terrible stay, very disappointing.
     - It was too expensive
-    - The mattress was too soft
-    - The mattress was too hard
-    - [shower] was broken
-    - [light] was broken
+    - The [mattress](service) was too soft
+    - The [mattress](service) was too hard
+    - The [shower](service) was broken
+    - The [light](service) was broken
     - I never want to come back
-    
-    
